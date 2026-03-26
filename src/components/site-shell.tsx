@@ -14,6 +14,14 @@ import {
   Globe,
 } from "lucide-react";
 
+type ProjectPreview = {
+  metric: string;
+  panelLabel: string;
+  codeLabel: string;
+  codeLines: string[];
+  stats: string[];
+};
+
 const stack = [
   "Next.js",
   "React",
@@ -53,6 +61,17 @@ const projects = [
       "A product-led SaaS dashboard focused on conversion funnels, retention insights, and executive reporting.",
     tags: ["Next.js", "Tailwind", "Firebase"],
     tone: "from-indigo-500/30 via-sky-400/20 to-transparent",
+    preview: {
+      metric: "Pipeline velocity",
+      panelLabel: "Analytics shell",
+      codeLabel: "dashboard/summary.tsx",
+      codeLines: [
+        "const revenue = useLiveMetric('mrr')",
+        "return <Chart data={cohortSeries} />",
+        "export default ExecutiveSnapshot",
+      ],
+      stats: ["MRR +18%", "CAC -11%", "Churn 2.8%"],
+    } satisfies ProjectPreview,
   },
   {
     title: "Northline Studio",
@@ -60,6 +79,17 @@ const projects = [
       "A high-end marketing site with editorial storytelling, CMS-driven sections, and refined animations.",
     tags: ["React", "SEO", "Contentful"],
     tone: "from-emerald-500/30 via-cyan-400/20 to-transparent",
+    preview: {
+      metric: "Editorial conversion",
+      panelLabel: "Marketing experience",
+      codeLabel: "components/story-block.tsx",
+      codeLines: [
+        "const sections = await getCaseStudies()",
+        "return <RevealGrid items={sections} />",
+        "CTA tuned for message clarity",
+      ],
+      stats: ["CVR +24%", "LCP 1.4s", "SEO 99"],
+    } satisfies ProjectPreview,
   },
   {
     title: "LaunchFlow MVP",
@@ -67,8 +97,107 @@ const projects = [
       "A startup product surface built to onboard users quickly, simplify setup, and reduce friction in the core flow.",
     tags: ["Next.js", "SaaS", "TypeScript"],
     tone: "from-fuchsia-500/30 via-orange-400/20 to-transparent",
+    preview: {
+      metric: "Activation rate",
+      panelLabel: "Onboarding flow",
+      codeLabel: "app/onboarding/flow.tsx",
+      codeLines: [
+        "const step = useDeferredValue(activeStep)",
+        "startTransition(() => saveWorkspace())",
+        "Friction removed across setup path",
+      ],
+      stats: ["Activation +31%", "Setup 4 min", "Drop-off -19%"],
+    } satisfies ProjectPreview,
   },
 ];
+
+function ProjectMockup({
+  project,
+}: {
+  project: (typeof projects)[number];
+}) {
+  return (
+    <div className="aspect-[16/9] w-full bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.08),transparent_24%),linear-gradient(135deg,#09090b_0%,#111827_55%,#09090b_100%)] p-4 sm:p-6">
+      <div
+        className={`grid h-full grid-rows-[auto_1fr] rounded-[1.6rem] border border-white/10 bg-gradient-to-br ${project.tone} p-3 transition duration-500 group-hover:scale-[1.015]`}
+      >
+        <div className="flex items-center justify-between rounded-[1.2rem] bg-black/30 px-4 py-3 ring-1 ring-white/10 backdrop-blur">
+          <div>
+            <p className="text-xs uppercase tracking-[0.22em] text-white/45">
+              {project.preview.panelLabel}
+            </p>
+            <p className="mt-1 text-sm font-medium text-white/90">
+              {project.preview.metric}
+            </p>
+          </div>
+          <div className="rounded-full bg-white/10 px-3 py-1 text-xs text-white/70 ring-1 ring-white/10">
+            Live UI
+          </div>
+        </div>
+
+        <div className="mt-3 grid gap-3 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div className="rounded-[1.3rem] bg-black/32 p-4 ring-1 ring-white/10 backdrop-blur">
+            <div className="flex items-center justify-between">
+              <p className="text-xs uppercase tracking-[0.22em] text-white/45">
+                {project.preview.codeLabel}
+              </p>
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(52,211,153,0.8)]" />
+            </div>
+            <div className="mt-4 space-y-3 font-mono text-[13px] text-white/78">
+              {project.preview.codeLines.map((line) => (
+                <div
+                  key={line}
+                  className="rounded-xl bg-white/5 px-3 py-2 transition duration-300 group-hover:bg-white/8"
+                >
+                  {line}
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-2 w-[76%] rounded-full bg-gradient-to-r from-[var(--highlight)] via-sky-400 to-emerald-300 transition-all duration-500 group-hover:w-[88%]" />
+            </div>
+          </div>
+
+          <div className="grid gap-3">
+            <div className="grid gap-3 sm:grid-cols-3">
+              {project.preview.stats.map((stat) => (
+                <div
+                  key={stat}
+                  className="rounded-[1.1rem] bg-black/32 px-3 py-4 text-center ring-1 ring-white/10 backdrop-blur transition duration-300 group-hover:-translate-y-0.5"
+                >
+                  <p className="text-sm font-medium text-white/92">{stat}</p>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-[1.3rem] bg-black/32 p-4 ring-1 ring-white/10 backdrop-blur">
+              <div className="flex items-end gap-2">
+                {[38, 64, 52, 84, 73, 92].map((value, index) => (
+                  <div key={value} className="flex flex-1 flex-col items-center gap-2">
+                    <div
+                      className="w-full rounded-t-xl bg-gradient-to-t from-fuchsia-500 via-sky-400 to-emerald-300 transition duration-500 group-hover:brightness-110"
+                      style={{ height: `${value}px`, transitionDelay: `${index * 30}ms` }}
+                    />
+                    <span className="text-[10px] uppercase tracking-[0.16em] text-white/40">
+                      {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][index]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-[1.3rem] bg-black/32 px-4 py-3 ring-1 ring-white/10 backdrop-blur">
+              <div className="flex items-center justify-between text-sm text-white/75">
+                <span>Interaction quality</span>
+                <span className="rounded-full bg-white/10 px-2 py-1 text-xs text-white/72">
+                  Refined
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function SiteShell() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -107,7 +236,7 @@ export function SiteShell() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip">
       <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6 lg:px-8">
         <div
           className={[
@@ -141,7 +270,7 @@ export function SiteShell() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/70 text-zinc-700 transition hover:border-[var(--highlight)] hover:text-[var(--highlight)] dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/80 text-zinc-800 transition hover:border-[var(--highlight)] hover:text-[var(--highlight)] dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100"
               suppressHydrationWarning
             >
               {theme === "dark" ? (
@@ -152,7 +281,7 @@ export function SiteShell() {
             </button>
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full border border-black/10 px-4 py-2 text-sm font-medium transition hover:border-[var(--highlight)] hover:text-[var(--highlight)] dark:border-white/10"
+              className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white/65 px-4 py-2 text-sm font-medium text-zinc-900 transition hover:border-[var(--highlight)] hover:text-[var(--highlight)] dark:border-white/10 dark:bg-zinc-900/80 dark:text-zinc-100"
             >
               Let&apos;s Talk
             </Link>
@@ -160,8 +289,8 @@ export function SiteShell() {
         </div>
       </header>
 
-      <main id="top" className="px-4 pb-16 sm:px-6 lg:px-8">
-        <section className="mx-auto grid max-w-6xl gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <main id="top" className="overflow-x-clip px-4 pb-16 sm:px-6 lg:px-8">
+        <section className="mx-auto grid max-w-6xl gap-14 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:py-24">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-4 py-2 text-sm text-zinc-700 shadow-sm dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-300">
               <span className="h-2 w-2 rounded-full bg-[var(--highlight)]" />
@@ -185,7 +314,7 @@ export function SiteShell() {
               </Link>
               <Link
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white/80 px-6 py-3 text-base font-medium transition hover:border-[var(--highlight)] hover:text-[var(--highlight)] dark:border-white/10 dark:bg-zinc-900"
+                className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white/90 px-6 py-3 text-base font-medium text-zinc-900 transition hover:border-[var(--highlight)] hover:text-[var(--highlight)] dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100"
               >
                 Start a Project
               </Link>
@@ -243,7 +372,7 @@ export function SiteShell() {
                   <p className="text-sm text-zinc-500 dark:text-zinc-400">
                     Product surfaces
                   </p>
-                  <p className="mt-2 text-2xl font-semibold tracking-tight">
+                  <p className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
                     Minimal interfaces, strong performance, better conversions.
                   </p>
                 </div>
@@ -251,7 +380,7 @@ export function SiteShell() {
                   <p className="text-sm text-zinc-500 dark:text-zinc-400">
                     Frontend systems
                   </p>
-                  <p className="mt-2 text-lg font-medium leading-7">
+                  <p className="mt-2 text-lg font-medium leading-7 text-zinc-900 dark:text-zinc-100">
                     Design-to-code execution, polished interactions, and scalable
                     component thinking.
                   </p>
@@ -311,7 +440,7 @@ export function SiteShell() {
               return (
                 <article
                   key={service.title}
-                  className="rounded-[2rem] border border-black/8 bg-white/85 p-7 shadow-[0_18px_60px_rgba(15,23,42,0.05)] backdrop-blur dark:border-white/10 dark:bg-zinc-950/75"
+                  className="rounded-[2rem] border border-black/8 bg-white/88 p-7 shadow-[0_18px_60px_rgba(15,23,42,0.05)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-[var(--highlight)]/30 dark:border-white/10 dark:bg-zinc-950/75"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--soft-highlight)] text-[var(--highlight)]">
                     <Icon className="h-5 w-5" />
@@ -345,19 +474,7 @@ export function SiteShell() {
               >
                 <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
                   <div className="overflow-hidden">
-                    <div className="aspect-[16/9] w-full bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.07),transparent_24%),linear-gradient(135deg,#09090b_0%,#111827_55%,#09090b_100%)] p-6 transition duration-500 group-hover:scale-[1.02]">
-                      <div
-                        className={`h-full rounded-[1.6rem] border border-white/10 bg-gradient-to-br ${project.tone}`}
-                      >
-                        <div className="grid h-full grid-cols-2 gap-4 p-6">
-                          <div className="rounded-[1.4rem] bg-white/6 ring-1 ring-white/10" />
-                          <div className="grid gap-4">
-                            <div className="rounded-[1.4rem] bg-white/6 ring-1 ring-white/10" />
-                            <div className="rounded-[1.4rem] bg-white/6 ring-1 ring-white/10" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <ProjectMockup project={project} />
                   </div>
                   <div className="flex flex-col justify-between p-7 sm:p-8">
                     <div>
@@ -380,7 +497,7 @@ export function SiteShell() {
                           {tag}
                         </span>
                       ))}
-                      <span className="inline-flex items-center gap-2 rounded-full border border-black/10 px-3 py-1 text-sm text-zinc-700 dark:border-white/10 dark:text-zinc-200">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1 text-sm text-zinc-700 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200">
                         View Case Study <ExternalLink className="h-3.5 w-3.5" />
                       </span>
                     </div>
